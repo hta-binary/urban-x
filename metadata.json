@@ -1,0 +1,6 @@
+{
+  "name": "Urban X T-Shirts",
+  "description": "A clear, clean, and highly polished mobile-optimized t-shirt store with a secure shopping cart and premium product galleries.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

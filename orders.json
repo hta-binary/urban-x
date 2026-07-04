@@ -1,0 +1,121 @@
+{
+  "orders": {
+    "UX-TG-850817": {
+      "id": "UX-TG-850817",
+      "customer_info": "{\"fullName\":\"Himel Mondal Official\",\"phoneNumber\":\"01939866873\",\"address\":\"Munkia,Latahat,Paikgasa,Khulna\",\"deliveryArea\":\"dhaka\",\"customerNote\":\"\",\"subtotal\":449,\"discount\":0,\"shippingCost\":60}",
+      "items": "[{\"product\":{\"name\":\"Madara Uchiha Naruto Anime Oversized T-Shirt – Premium Graphic Tee\",\"price\":449},\"selectedSize\":\"L\",\"quantity\":1}]",
+      "total_price": 509,
+      "status": "Pending",
+      "telegram_message_id": "1287",
+      "created_at": "2026-07-04T03:11:47.326Z"
+    },
+    "UX-TG-585276": {
+      "id": "UX-TG-585276",
+      "customer_info": "{\"fullName\":\"Himel Mondal Official\",\"phoneNumber\":\"01939866873\",\"address\":\"Munkia,Latahat,Paikgasa,Khulna\",\"deliveryArea\":\"dhaka\",\"customerNote\":\"\",\"subtotal\":449,\"discount\":0,\"shippingCost\":60}",
+      "items": "[{\"product\":{\"name\":\"Madara Uchiha Naruto Anime Oversized T-Shirt – Premium Graphic Tee\",\"price\":449},\"selectedSize\":\"L\",\"quantity\":1}]",
+      "total_price": 509,
+      "status": "Pending",
+      "telegram_message_id": "1288",
+      "created_at": "2026-07-04T03:17:34.507Z"
+    },
+    "UX-TG-915467": {
+      "id": "UX-TG-915467",
+      "customer_info": "{\"fullName\":\"Himel Mondal Official\",\"phoneNumber\":\"01939866873\",\"address\":\"Munkia,Latahat,Paikgasa,Khulna\",\"deliveryArea\":\"dhaka\",\"customerNote\":\"\",\"subtotal\":449,\"discount\":0,\"shippingCost\":60}",
+      "items": "[{\"product\":{\"name\":\"Madara Uchiha Naruto Anime Oversized T-Shirt – Premium Graphic Tee\",\"price\":449},\"selectedSize\":\"L\",\"quantity\":1}]",
+      "total_price": 509,
+      "status": "Pending",
+      "telegram_message_id": null,
+      "created_at": "2026-07-04T03:19:32.784Z"
+    },
+    "UX-TG-371625": {
+      "id": "UX-TG-371625",
+      "customer_info": "{\"fullName\":\"Himel Mondal Official\",\"phoneNumber\":\"01939866873\",\"address\":\"Munkia,Latahat,Paikgasa,Khulna\",\"deliveryArea\":\"dhaka\",\"customerNote\":\"\",\"subtotal\":898,\"discount\":69,\"shippingCost\":60}",
+      "items": "[{\"product\":{\"name\":\"Madara Uchiha Naruto Anime Oversized T-Shirt – Premium Graphic Tee\",\"price\":449},\"selectedSize\":\"L\",\"quantity\":1},{\"product\":{\"name\":\"Satoru Gojo Jujutsu Kaisen Oversized T-Shirt – Anime Graphic Tee\",\"price\":449},\"selectedSize\":\"L\",\"quantity\":1}]",
+      "total_price": 889,
+      "status": "Pending",
+      "telegram_message_id": null,
+      "created_at": "2026-07-04T03:23:47.887Z"
+    },
+    "UX-TG-720684": {
+      "id": "UX-TG-720684",
+      "customer_info": "{\"fullName\":\"BRISTY Roy\",\"phoneNumber\":\"01986533578\",\"address\":\"dhaka ,bangladesh\\ndhaka ,bangladesh\",\"deliveryArea\":\"dhaka\",\"customerNote\":\"\",\"subtotal\":449,\"discount\":0,\"shippingCost\":60}",
+      "items": "[{\"product\":{\"name\":\"Sung Jinwoo Solo Leveling Anime Oversized T-Shirt – Shadow Monarch Graphic Tee\",\"price\":449},\"selectedSize\":\"L\",\"quantity\":1}]",
+      "total_price": 509,
+      "status": "Pending",
+      "telegram_message_id": "4",
+      "created_at": "2026-07-04T03:27:57.104Z"
+    },
+    "UX-TG-622538": {
+      "id": "UX-TG-622538",
+      "customer_info": "{\"fullName\":\"BRISTY Roy\",\"phoneNumber\":\"01986533578\",\"address\":\"dhaka ,bangladesh\\ndhaka ,bangladesh\",\"deliveryArea\":\"dhaka\",\"customerNote\":\"\",\"subtotal\":449,\"discount\":0,\"shippingCost\":60}",
+      "items": "[{\"product\":{\"name\":\"Satoru Gojo Jujutsu Kaisen Oversized T-Shirt – Anime Graphic Tee\",\"price\":449},\"selectedSize\":\"L\",\"quantity\":1}]",
+      "total_price": 509,
+      "status": "Delivered",
+      "telegram_message_id": "6",
+      "created_at": "2026-07-04T03:36:04.949Z"
+    },
+    "UX-TG-159567": {
+      "id": "UX-TG-159567",
+      "customer_info": "{\"fullName\":\"BRISTY Roy\",\"phoneNumber\":\"01986533578\",\"address\":\"dhaka ,bangladesh\\ndhaka ,bangladesh\",\"deliveryArea\":\"dhaka\",\"customerNote\":\"\",\"subtotal\":449,\"discount\":0,\"shippingCost\":60}",
+      "items": "[{\"product\":{\"name\":\"Satoru Gojo Jujutsu Kaisen Oversized T-Shirt – Anime Graphic Tee\",\"price\":449},\"selectedSize\":\"L\",\"quantity\":1}]",
+      "total_price": 509,
+      "status": "Pending",
+      "telegram_message_id": "7",
+      "created_at": "2026-07-04T03:43:01.685Z"
+    },
+    "UX-TG-103647": {
+      "id": "UX-TG-103647",
+      "customer_info": "{\"fullName\":\"BRISTY Roy\",\"phoneNumber\":\"01986533578\",\"address\":\"dhaka ,bangladesh\\ndhaka ,bangladesh\",\"deliveryArea\":\"dhaka\",\"customerNote\":\"\",\"subtotal\":449,\"discount\":0,\"shippingCost\":60}",
+      "items": "[{\"product\":{\"name\":\"Gangster Streetwear Graphic Oversized T-Shirt – Premium Cotton Unisex Tee\",\"price\":449},\"selectedSize\":\"L\",\"quantity\":1}]",
+      "total_price": 509,
+      "status": "Pending",
+      "telegram_message_id": "8",
+      "created_at": "2026-07-04T03:50:03.035Z"
+    },
+    "UX-TG-637728": {
+      "id": "UX-TG-637728",
+      "customer_info": "{\"fullName\":\"BRISTY Roy\",\"phoneNumber\":\"01986533571\",\"address\":\"dhaka ,bangladesh\\ndhaka ,bangladesh\",\"deliveryArea\":\"dhaka\",\"customerNote\":\"\",\"subtotal\":449,\"discount\":0,\"shippingCost\":60}",
+      "items": "[{\"product\":{\"name\":\"Anime Graphic Oversized T-Shirt – Premium Cotton Streetwear Tee\",\"price\":449},\"selectedSize\":\"L\",\"quantity\":1}]",
+      "total_price": 509,
+      "status": "Pending",
+      "telegram_message_id": "10",
+      "created_at": "2026-07-04T03:59:10.465Z"
+    },
+    "UX-TG-309487": {
+      "id": "UX-TG-309487",
+      "customer_info": "{\"fullName\":\"BRISTY Roy\",\"phoneNumber\":\"01986533578\",\"address\":\"dhaka ,bangladesh\\ndhaka ,bangladesh\",\"deliveryArea\":\"dhaka\",\"customerNote\":\"\",\"subtotal\":449,\"discount\":0,\"shippingCost\":60}",
+      "items": "[{\"product\":{\"name\":\"Anime Graphic Oversized T-Shirt – Premium Cotton Streetwear Tee\",\"price\":449},\"selectedSize\":\"L\",\"quantity\":1}]",
+      "total_price": 509,
+      "status": "Canceled",
+      "telegram_message_id": "11",
+      "created_at": "2026-07-04T04:02:10.529Z"
+    },
+    "UX-TG-441430": {
+      "id": "UX-TG-441430",
+      "customer_info": "{\"fullName\":\"BRISTY Roy\",\"phoneNumber\":\"01986533570\",\"address\":\"dhaka ,bangladesh\\ndhaka ,bangladesh\",\"deliveryArea\":\"dhaka\",\"customerNote\":\"\",\"subtotal\":1347,\"discount\":198,\"shippingCost\":0}",
+      "items": "[{\"product\":{\"name\":\"Gangster Streetwear Graphic Oversized T-Shirt – Premium Cotton Unisex Tee\",\"price\":449},\"selectedSize\":\"L\",\"quantity\":3}]",
+      "total_price": 1149,
+      "status": "Delivered",
+      "telegram_message_id": "12",
+      "created_at": "2026-07-04T04:06:00.725Z"
+    },
+    "UX-TG-888861": {
+      "id": "UX-TG-888861",
+      "customer_info": "{\"fullName\":\"BRISTY Roy\",\"phoneNumber\":\"01986533578\",\"address\":\"dhaka ,bangladesh\\ndhaka ,bangladesh\",\"deliveryArea\":\"dhaka\",\"customerNote\":\"\",\"subtotal\":449,\"discount\":100,\"shippingCost\":60}",
+      "items": "[{\"product\":{\"name\":\"Gangster Streetwear Graphic Oversized T-Shirt – Premium Cotton Unisex Tee\",\"price\":449},\"selectedSize\":\"L\",\"quantity\":1}]",
+      "total_price": 409,
+      "status": "Pending",
+      "telegram_message_id": "14",
+      "created_at": "2026-07-04T04:25:43.457Z"
+    },
+    "UX-TG-951944": {
+      "id": "UX-TG-951944",
+      "customer_info": "{\"fullName\":\"Himel Mondal Official\",\"phoneNumber\":\"01939866873\",\"address\":\"Munkia,Latahat,Paikgasa,Khulna\",\"deliveryArea\":\"dhaka\",\"customerNote\":\"\",\"subtotal\":449,\"discount\":100,\"shippingCost\":60}",
+      "items": "[{\"product\":{\"name\":\"Sung Jinwoo Solo Leveling Anime Oversized T-Shirt – Shadow Monarch Graphic Tee\",\"price\":449},\"selectedSize\":\"L\",\"quantity\":1}]",
+      "total_price": 409,
+      "status": "Pending",
+      "telegram_message_id": "17",
+      "created_at": "2026-07-04T05:02:48.364Z"
+    }
+  }
+}
