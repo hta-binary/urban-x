@@ -25,20 +25,55 @@ import {
   Send
 } from 'lucide-react';
 
-import { PRODUCTS, PROMO_CODES } from './data';
+import { productService } from './services/productService';
+import { promoService } from './services/promoService';
 import { Product, CartItem, Order } from './types';
 import ProductGallery from './components/ProductGallery';
+import ProductCard from './components/ProductCard';
 import CartDrawer from './components/CartDrawer';
 import CheckoutModal from './components/CheckoutModal';
 import FAQ from './components/FAQ';
 import TrackOrder from './components/TrackOrder';
+import { useAuth } from './hooks/useAuth';
+import AccountMenu from './components/AccountMenu';
+import AuthModal from './components/AuthModal';
+import UserAccountModal from './components/UserAccountModal';
 
 export default function App() {
+  const { user, profile, signOut: authSignOut } = useAuth();
+  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+  // Account modal state
+  const [accountModalOpen, setAccountModalOpen] = useState(false);
+  const [accountModalTab, setAccountModalTab] = useState<'orders' | 'wishlist' | 'loyalty' | 'addresses'>('orders');
+
   // Shopping Cart & Order State (Persisted in localStorage)
   const [cartItems, setCartItems] = useState<CartItem[]>(() => {
     const local = localStorage.getItem('ux_cart');
     return local ? JSON.parse(local) : [];
   });
+  
+  const [products, setProducts] = useState<Product[]>([]);
+  const [isProductsLoading, setIsProductsLoading] = useState(true);
+
+  useEffect(() => {
+    const refresh = () => {
+      setIsProductsLoading(true);
+      productService.getProducts().then(data => {
+        setProducts(data);
+        setIsProductsLoading(false);
+      });
+    };
+    refresh();
+    // Listen for cross-tab/admin events that should re-fetch the catalog
+    // (e.g., admin uploaded a new product image, edited pricing, etc.)
+    window.addEventListener('ux_products_changed', refresh);
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'ux_products_changed') refresh();
+    });
+    return () => {
+      window.removeEventListener('ux_products_changed', refresh);
+    };
+  }, []);
   const [orders, setOrders] = useState<Order[]>(() => {
     const local = localStorage.getItem('ux_orders');
     return local ? JSON.parse(local) : [];
@@ -53,7 +88,7 @@ export default function App() {
   const [activeSection, setActiveSection] = useState<'shop' | 'orders' | 'track'>('shop');
 
   // Filter & Search State
-  const [activeCategory, setActiveCategory] = useState<'All' | 'Motorsport' | 'Anime' | 'Streetwear'>('All');
+  const [activeCategory, setActiveCategory] = useState<'All' | 'Motorsport' | 'Anime' | 'Streetwear' | 'Solid'>('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState<'recommended' | 'price-low' | 'price-high' | 'rating'>('recommended');
   const [isCatalogLoading, setIsCatalogLoading] = useState(true);
@@ -129,16 +164,11 @@ export default function App() {
   const handleApplyPromo = async (code: string): Promise<boolean> => {
     const normalized = code.toUpperCase().trim();
     try {
-      const res = await fetch('/api/promo/validate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ code: normalized })
-      });
-      const data = await res.json();
-      if (data.success && data.discount) {
+      const result = await promoService.validatePromo(normalized);
+      if (result.success && result.discount) {
         setAppliedPromo({
           code: normalized,
-          discountValue: data.discount
+          discountValue: result.discount
         });
         return true;
       }
@@ -159,7 +189,7 @@ export default function App() {
   };
 
   // Filtered and Sorted Products Catalog
-  const filteredProducts = PRODUCTS.filter((p) => {
+  const filteredProducts = products.filter((p) => {
     const matchesCategory = activeCategory === 'All' || p.category === activeCategory;
     const matchesSearch =
       p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -230,7 +260,19 @@ export default function App() {
           </nav>
 
           {/* Right Header Buttons */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
+            {/* Account / Sign in */}
+            <AccountMenu
+              user={user}
+              profile={profile}
+              onSignInClick={() => setIsAuthModalOpen(true)}
+              onSignOut={authSignOut}
+              onOpenAccount={(tab) => {
+                setAccountModalTab(tab);
+                setAccountModalOpen(true);
+              }}
+            />
+
             {/* Cart Trigger */}
             <button
               id="cart-trigger-nav"
@@ -402,7 +444,7 @@ export default function App() {
               <div className="flex flex-col items-center space-y-1">
                 <Truck className="w-5 h-5 text-amber-600" />
                 <span className="text-xs font-bold uppercase tracking-tight text-zinc-800">Local Delivery</span>
-                <span className="text-[10px] text-zinc-500 font-mono">৳60 Dhaka/Gazipur | ৳120 Rest of BD</span>
+                <span className="text-[10px] text-zinc-500 font-mono">৳50 Gazipur | ৳100 Dhaka | ৳120 Rest of BD</span>
               </div>
               <div className="flex flex-col items-center space-y-1 border-t sm:border-t-0 sm:border-l border-zinc-200/60 pt-4 sm:pt-0">
                 <ShieldCheck className="w-5 h-5 text-amber-600" />
@@ -425,7 +467,7 @@ export default function App() {
             <div id="catalog-control-bar" className="flex flex-col md:flex-row gap-4 justify-between items-center bg-zinc-50/50 p-4 border border-zinc-100 rounded-2xl">
               {/* Category Filters */}
               <div className="flex flex-wrap gap-1.5 self-start md:self-auto">
-                {(['All', 'Motorsport', 'Anime', 'Streetwear'] as const).map((cat) => (
+                {(['All', 'Motorsport', 'Anime', 'Streetwear', 'Solid'] as const).map((cat) => (
                   <button
                     id={`filter-cat-${cat.toLowerCase()}`}
                     key={cat}
@@ -503,7 +545,7 @@ export default function App() {
             </div>
 
             {/* PRODUCT CATALOG BENTO GRID */}
-            {isCatalogLoading ? (
+            {isCatalogLoading || isProductsLoading ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 {Array.from({ length: 8 }).map((_, index) => (
                   <div
@@ -553,83 +595,15 @@ export default function App() {
                 </button>
               </div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                {filteredProducts.map((p) => {
-                  const totalStock = Object.values(p.stock).reduce((sum, s) => sum + s, 0);
-                  const isLowStock = totalStock > 0 && totalStock <= 15;
-
-                  return (
-                    <motion.div
-                      id={`product-card-${p.id}`}
-                      key={p.id}
-                      initial={{ opacity: 0, y: 15 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      onClick={() => setFocusedProduct(p)}
-                      className="group cursor-pointer bg-white hover:bg-zinc-50/50 border border-zinc-200/70 rounded-2xl p-4 flex flex-col justify-between transition-all duration-300 hover:shadow-xl hover:-translate-y-1 relative"
-                    >
-                      {/* Badge Tags overlay */}
-                      <div className="absolute top-6 left-6 z-10 flex flex-col gap-1.5">
-                        {p.isFeatured && (
-                          <span className="px-2 py-0.5 bg-amber-500 text-zinc-950 text-[8px] font-mono font-black uppercase tracking-widest rounded shadow-sm">
-                            HOT DROP
-                          </span>
-                        )}
-                        {isLowStock && (
-                          <span className="px-2 py-0.5 bg-red-600 text-white text-[8px] font-mono font-black uppercase tracking-widest rounded shadow-sm">
-                            LOW STOCK ({totalStock})
-                          </span>
-                        )}
-                      </div>
-
-                      {/* Product display image - HIGHLIGHTED inside a crisp soft shadow card container */}
-                      <div className="w-full aspect-[4/5] bg-zinc-100/50 rounded-xl overflow-hidden flex items-center justify-center border border-zinc-100 relative mb-4 shadow-inner">
-                        <img
-                          src={p.images.front}
-                          alt={p.name}
-                          referrerPolicy="no-referrer"
-                          className="w-4/5 h-4/5 object-contain transition-transform duration-500 group-hover:scale-105 filter drop-shadow-[0_8px_16px_rgba(0,0,0,0.06)]"
-                        />
-                        <div className="absolute inset-0 bg-zinc-950/5 opacity-0 group-hover:opacity-100 transition duration-200 flex items-center justify-center">
-                          <span className="px-4 py-2 bg-zinc-900 text-white font-bold uppercase text-[10px] tracking-widest rounded-xl shadow">
-                            Inspect Fitting
-                          </span>
-                        </div>
-                      </div>
-
-                      {/* Info details */}
-                      <div className="space-y-1 flex-grow">
-                        <div className="flex justify-between items-baseline gap-2">
-                          <span className="text-[10px] font-mono text-zinc-400 uppercase tracking-widest">
-                            {p.category} Drop
-                          </span>
-                          <span className="flex items-center gap-1 text-[10px] font-mono text-zinc-600 font-bold">
-                            <Star className="w-3 h-3 text-amber-500 fill-amber-500" /> {p.rating}
-                          </span>
-                        </div>
-                        <h4 className="text-sm font-black text-zinc-900 group-hover:text-amber-600 transition uppercase tracking-tight leading-tight">
-                          {p.name}
-                        </h4>
-                        <p className="text-[11px] text-zinc-500 font-medium truncate">
-                          {p.tagline}
-                        </p>
-                      </div>
-
-                      {/* Pricing block */}
-                      <div className="flex justify-between items-center mt-4 pt-3 border-t border-zinc-100">
-                        <div>
-                          <span className="text-[9px] font-mono text-zinc-400 uppercase">Limit Price</span>
-                          <h5 className="font-mono text-base font-bold text-zinc-900 leading-none">
-                            ৳{p.price.toFixed(0)} BDT
-                          </h5>
-                        </div>
-                        <span className="p-2 bg-zinc-50 border border-zinc-200 rounded-lg group-hover:bg-zinc-900 group-hover:border-zinc-900 group-hover:text-white text-zinc-500 transition-colors duration-300">
-                          <ChevronRight className="w-4 h-4" />
-                        </span>
-                      </div>
-                    </motion.div>
-                  );
-                })}
+              <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
+                {filteredProducts.map((p) => (
+                  <div key={p.id} id={`product-card-${p.id}`}>
+                    <ProductCard
+                      product={p}
+                      onOpen={(prod) => setFocusedProduct(prod)}
+                    />
+                  </div>
+                ))}
               </div>
             )}
           </div>
@@ -967,8 +941,8 @@ export default function App() {
 
       {/* 4. Footer */}
       <footer className="bg-zinc-950 border-t border-zinc-900 mt-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 text-center space-y-6">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-zinc-900 pb-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-4 sm:px-6 lg:px-8 py-10 text-center space-y-6">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-6 border-b border-zinc-900 pb-6">
             <button
               onClick={() => {
                 setActiveSection('shop');
@@ -984,6 +958,11 @@ export default function App() {
               <span className="text-zinc-400 text-xs font-mono mb-1">Our Store Location:</span>
               <span className="text-zinc-200 text-sm">Chandana, Crossroads, Gazipur, Gazipur 1702</span>
             </div>
+            <div className="flex flex-col text-left">
+              <span className="text-zinc-400 text-xs font-mono mb-1">Contact Us:</span>
+              <a href="mailto:urbanxshopbd@gmail.com" className="text-zinc-200 text-sm hover:text-amber-500 transition">urbanxshopbd@gmail.com</a>
+              <a href="tel:+8801632210790" className="text-zinc-200 text-sm hover:text-amber-500 transition font-mono">+880 1632-210790</a>
+            </div>
             <div className="flex gap-4 text-xs font-mono text-zinc-500 uppercase tracking-widest">
               <span className="hover:text-zinc-300 transition cursor-pointer" onClick={() => setActiveSection('shop')}> Drops </span>
               <span className="hover:text-zinc-300 transition cursor-pointer" onClick={() => setActiveSection('track')}> Track </span>
@@ -994,6 +973,22 @@ export default function App() {
           </p>
         </div>
       </footer>
+
+      {/* Auth Modal */}
+      <AuthModal
+        open={isAuthModalOpen}
+        onClose={() => setIsAuthModalOpen(false)}
+        onSuccess={() => setIsAuthModalOpen(false)}
+      />
+
+      {/* User Account Modal */}
+      <UserAccountModal
+        open={accountModalOpen}
+        defaultTab={accountModalTab}
+        onClose={() => setAccountModalOpen(false)}
+        user={user}
+        profile={profile}
+      />
 
     </div>
   );

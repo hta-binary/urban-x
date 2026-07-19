@@ -1,64 +1,36 @@
-import React, { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ChevronDown, MessageCircleQuestion } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+import { supabase } from '../lib/supabase';
 
-const faqData = [
-  {
-    question: "What sizes do you offer?",
-    answer: "We offer S, M, L, XL, and XXL. Please check our Size Guide on each product page before placing your order."
-  },
-  {
-    question: "What material are the T-shirts made of?",
-    answer: "Our T-shirts are made from premium quality cotton that is soft, breathable, and comfortable for everyday wear."
-  },
-  {
-    question: "Do you offer custom T-shirt printing?",
-    answer: "Yes! We provide custom T-shirt printing. You can upload your own design, logo, or text, and we'll print it on your selected T-shirt."
-  },
-  {
-    question: "How long does delivery take?",
-    answer: "Inside Dhaka: 1–2 business days\nOutside Dhaka: 2–5 business days\nDelivery times may vary during holidays or due to courier delays."
-  },
-  {
-    question: "Do you offer Cash on Delivery (COD)?",
-    answer: "Yes, Cash on Delivery (COD) is available across Bangladesh."
-  },
-  {
-    question: "Is delivery free?",
-    answer: "Yes! We offer FREE delivery on all orders above ৳999.\nOrders below ৳999 are charged according to the courier's delivery fee."
-  },
-  {
-    question: "Can I exchange my T-shirt?",
-    answer: "Yes. If you receive the wrong size or a defective product, you can request an exchange within 3 days of receiving your order.\nThe product must be unused, unwashed, and in its original condition."
-  },
-  {
-    question: "Can I cancel my order?",
-    answer: "Yes. You can cancel your order before it is shipped. Once the order has been dispatched, it cannot be canceled."
-  },
-  {
-    question: "How can I track my order?",
-    answer: "After your order is confirmed, you'll receive an order number. You can use it on our Order Tracking page or contact our support team for updates."
-  },
-  {
-    question: "What payment methods do you accept?",
-    answer: "We currently accept:\n• Cash on Delivery (COD)\n• bKash\n• Nagad\n• SSLCommerz (Cards & Mobile Banking)"
-  },
-  {
-    question: "How should I wash my printed T-shirt?",
-    answer: "To keep your print looking its best:\n• Wash inside out.\n• Use cold water.\n• Do not bleach.\n• Iron inside out.\n• Avoid tumble drying on high heat."
-  },
-  {
-    question: "How can I contact Urban X?",
-    answer: "You can reach us through:\n• Facebook Messenger\n• WhatsApp\n• Email\n• Contact page on our website\nWe usually respond within 24 hours."
-  }
+interface FaqRow {
+  id: string;
+  question: string;
+  answer: string;
+}
+
+const FALLBACK: FaqRow[] = [
+  { id: 'fb-1', question: 'What sizes do you offer?', answer: 'We offer S, M, L, XL, and XXL. Please check our Size Guide on each product page before placing your order.' },
+  { id: 'fb-2', question: 'How long does delivery take?', answer: 'Inside Dhaka: 1–2 business days\nOutside Dhaka: 2–5 business days' },
+  { id: 'fb-3', question: 'Do you offer Cash on Delivery (COD)?', answer: 'Yes, Cash on Delivery (COD) is available across Bangladesh.' },
 ];
 
 export default function FAQ() {
+  const [faqs, setFaqs] = useState<FaqRow[]>(FALLBACK);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
-  const toggleFAQ = (index: number) => {
-    setOpenIndex(openIndex === index ? null : index);
-  };
+  useEffect(() => {
+    supabase
+      .from('faqs')
+      .select('id, question, answer')
+      .eq('is_active', true)
+      .order('display_order', { ascending: true })
+      .then(({ data, error }) => {
+        if (!error && data && data.length > 0) setFaqs(data);
+      });
+  }, []);
+
+  const toggleFAQ = (index: number) => setOpenIndex(openIndex === index ? null : index);
 
   return (
     <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
@@ -72,9 +44,9 @@ export default function FAQ() {
       </div>
 
       <div className="space-y-4">
-        {faqData.map((faq, index) => (
-          <div 
-            key={index}
+        {faqs.map((faq, index) => (
+          <div
+            key={faq.id}
             className="border border-zinc-200 rounded-2xl overflow-hidden bg-white hover:border-amber-400 transition-colors duration-300"
           >
             <button
@@ -84,7 +56,7 @@ export default function FAQ() {
               <span className="font-bold text-zinc-800 text-base font-sans tracking-tight pr-4">
                 {faq.question}
               </span>
-              <ChevronDown 
+              <ChevronDown
                 className={`w-5 h-5 text-zinc-400 transition-transform duration-300 flex-shrink-0 ${openIndex === index ? 'rotate-180 text-amber-600' : ''}`}
               />
             </button>

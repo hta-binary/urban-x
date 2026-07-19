@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, ShoppingBag, Plus, Minus, Trash2, Tag, Percent, Truck } from 'lucide-react';
-import { CartItem, calculateBundleDiscount } from '../types';
-import { PROMO_CODES } from '../data';
+import { CartItem, getProductEffectivePrice } from '../types';
 
 interface CartDrawerProps {
   isOpen: boolean;
@@ -11,8 +10,8 @@ interface CartDrawerProps {
   onUpdateQuantity: (id: string, quantity: number) => void;
   onRemoveItem: (id: string) => void;
   onProceedToCheckout: () => void;
-  appliedPromo: { code: string; discountPercent: number } | null;
-  onApplyPromo: (code: string) => boolean;
+  appliedPromo: { code: string; discountValue: number } | null;
+  onApplyPromo: (code: string) => Promise<boolean>;
   onRemovePromo: () => void;
 }
 
@@ -27,19 +26,17 @@ export default function CartDrawer({
   onApplyPromo,
   onRemovePromo
 }: CartDrawerProps) {
-  const { regularSubtotal, bundleSubtotal, bundleDiscount } = calculateBundleDiscount(cartItems);
+  const subtotal = cartItems.reduce((acc, item) => acc + (getProductEffectivePrice(item.product) * item.quantity), 0);
 
-  const subtotal = regularSubtotal;
-  
   // Free shipping at ৳999 BDT
   const freeShippingThreshold = 999;
-  const isFreeShipping = bundleSubtotal >= freeShippingThreshold;
-  const remainingForFreeShipping = freeShippingThreshold - bundleSubtotal;
-  const shippingCost = bundleSubtotal === 0 ? 0 : (isFreeShipping ? 0 : 60); // Default to inside Dhaka for display
+  const isFreeShipping = subtotal >= freeShippingThreshold;
+  const remainingForFreeShipping = freeShippingThreshold - subtotal;
+  const shippingCost = subtotal === 0 ? 0 : (isFreeShipping ? 0 : 60); // Default to Gazipur (warehouse) for display
 
   // Discount calculation
-  const promoDiscountAmount = appliedPromo ? bundleSubtotal * (appliedPromo.discountPercent / 100) : 0;
-  const discountAmount = bundleDiscount + promoDiscountAmount;
+  const promoDiscountAmount = appliedPromo ? appliedPromo.discountValue : 0;
+  const discountAmount = promoDiscountAmount;
   const total = subtotal - discountAmount + shippingCost;
 
 
@@ -212,7 +209,7 @@ export default function CartDrawer({
                           </div>
 
                           <span className="font-mono text-sm font-black text-amber-600">
-                            ৳{(item.product.price * item.quantity).toFixed(0)}
+                            ৳{(getProductEffectivePrice(item.product) * item.quantity).toFixed(0)}
                           </span>
                         </div>
                       </div>
@@ -234,22 +231,17 @@ export default function CartDrawer({
                     <span className="font-mono text-zinc-800">৳{subtotal.toFixed(0)}</span>
                   </div>
 
-                  {bundleDiscount > 0 && (
-                    <div className="flex justify-between text-emerald-600 font-bold">
-                      <span className="flex items-center gap-1">🔥 Bundle Savings</span>
-                      <span className="font-mono">-৳{bundleDiscount.toFixed(0)}</span>
-                    </div>
-                  )}
+
                   
                   {appliedPromo && (
                     <div className="flex justify-between text-amber-600 font-bold">
-                      <span>Promo Discount ({appliedPromo.discountPercent}%)</span>
+                      <span>Promo Discount ({appliedPromo.code})</span>
                       <span className="font-mono">-৳{promoDiscountAmount.toFixed(0)}</span>
                     </div>
                   )}
 
                   <div className="flex justify-between">
-                    <span>Delivery fee (Dhaka & Gazipur default)</span>
+                    <span>Delivery fee (Gazipur default)</span>
                     <span className="font-mono text-zinc-800">
                       {shippingCost === 0 ? 'FREE' : `৳${shippingCost.toFixed(0)}`}
                     </span>
